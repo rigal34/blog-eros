@@ -359,6 +359,13 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
         None => html! {},
     };
 
+    // La forme du cadre suit la taille de la photo
+    let (largeur, hauteur) = chapitre.taille;
+    let forme = format!("aspect-ratio: {largeur} / {hauteur};");
+    let (largeur, hauteur) = (largeur.to_string(), hauteur.to_string());
+    // Le texte lu à la place de la photo : la légende, ou le titre du chapitre s'il n'y a pas de légende
+    let texte_de_la_photo = if chapitre.legende.is_empty() { chapitre.titre } else { chapitre.legende };
+
     html! {
         <article class="chapitre" id={format!("chapitre-{}", chapitre.numero)}>
             <p class="chapitre-repere">{ format!("Chapitre {} · {}", chapitre.numero, chapitre.etape) }</p>
@@ -377,15 +384,18 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
                         },
                         None => html! {
                             <>
-                                if chapitre.legende.is_empty() {
-                                    // Pas de légende : la photo n'est pas encore là. Le cadre reste,
-                                    // avec un fond flou et les mots « Photo à venir » au milieu.
+                                if chapitre.photo_a_venir {
+                                    // La photo n'est pas encore là : le cadre reste, avec un fond flou
+                                    // et les mots « Photo à venir » au milieu.
                                     <div class="cadre-chrome">
-                                        <img src={chapitre.image} alt="Photo à venir" width="1600" height="1000" loading="lazy" />
+                                        <img src={chapitre.image} alt="Photo à venir" width={largeur.clone()} height={hauteur.clone()} style={forme.clone()} loading="lazy" />
                                         <span class="photo-a-venir">{ "Photo à venir" }</span>
                                     </div>
                                 } else {
-                                    <div class="cadre-chrome"><img src={chapitre.image} alt={chapitre.legende} width="1600" height="1000" loading="lazy" /></div>
+                                    <div class="cadre-chrome"><img src={chapitre.image} alt={texte_de_la_photo} width={largeur.clone()} height={hauteur.clone()} style={forme.clone()} loading="lazy" /></div>
+                                }
+                                // Pas de légende quand elle est vide
+                                if !chapitre.legende.is_empty() {
                                     <figcaption>{ chapitre.legende }</figcaption>
                                 }
                             </>

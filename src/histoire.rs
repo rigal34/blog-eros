@@ -8,6 +8,10 @@ pub struct Chapitre {
     pub etape: &'static str,
     pub titre: &'static str,
     pub image: &'static str,
+    // La taille de la photo en pixels (largeur, hauteur) : le cadre prend la même forme
+    pub taille: (u32, u32),
+    // true = pas encore de photo : le cadre affiche les mots « Photo à venir » sur un fond flou
+    pub photo_a_venir: bool,
     // La même photo en grande taille, pour le zoom au clic (None = pas de zoom)
     pub image_grande: Option<&'static str>,
     pub legende: &'static str,
@@ -36,6 +40,8 @@ pub const CHAPITRES: &[Chapitre] = &[
         etape: "Au refuge",
         titre: "La rencontre",
         image: "images/chapitre-1.jpg",
+        taille: (1600, 1000),
+        photo_a_venir: false,
         image_grande: None,
         legende: "Eros au refuge.",
         paragraphes: &[
@@ -49,6 +55,8 @@ pub const CHAPITRES: &[Chapitre] = &[
         etape: "Avant le refuge",
         titre: "Enfin libre",
         image: "images/chapitre-2-plage.webp",
+        taille: (1600, 1000),
+        photo_a_venir: false,
         image_grande: Some("images/chapitre-2-plage-grande.webp"),
         legende: "Eros à la plage.",
         paragraphes: &[
@@ -63,10 +71,10 @@ pub const CHAPITRES: &[Chapitre] = &[
     Chapitre {
         numero: 3,
         etape: "La maladie",
-        titre: "Entre la vie et la mort",
-        // Pas de photo pour l'instant : le cadre reste, avec un fond flou à l'intérieur.
-        // Pour remettre une photo, écris son chemin ici et sa légende en dessous
-        image: "images/chapitre-3-flou.webp",
+        titre: "Eros et son copain Bruno",
+        image: "images/chapitre-3-eros-et-bruno.webp",
+        taille: (1600, 1460),
+        photo_a_venir: false,
         image_grande: None,
         legende: "",
         paragraphes: &[
@@ -80,6 +88,8 @@ pub const CHAPITRES: &[Chapitre] = &[
         etape: "La guérison",
         titre: "Le retour à la vie",
         image: "images/chapitre-4.jpg",
+        taille: (1600, 1000),
+        photo_a_venir: false,
         image_grande: None,
         legende: "Eros reprend des forces.",
         paragraphes: &[
@@ -93,6 +103,8 @@ pub const CHAPITRES: &[Chapitre] = &[
         etape: "Aujourd'hui",
         titre: "Eros aujourd'hui",
         image: "images/chapitre-5.jpg",
+        taille: (1600, 1000),
+        photo_a_venir: false,
         image_grande: None,
         legende: "Eros aujourd'hui.",
         paragraphes: &[
