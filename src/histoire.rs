@@ -64,9 +64,11 @@ pub const CHAPITRES: &[Chapitre] = &[
         numero: 3,
         etape: "La maladie",
         titre: "Entre la vie et la mort",
-        image: "images/chapitre-3.webp",
+        // Pas de photo pour l'instant : le cadre reste, avec un fond flou à l'intérieur.
+        // Pour remettre une photo, écris son chemin ici et sa légende en dessous
+        image: "images/chapitre-3-flou.webp",
         image_grande: None,
-        legende: "Eros au barbecue.",
+        legende: "",
         paragraphes: &[
             "Eros avait une infection aux poumons. Il était faible et il respirait mal. Pendant plusieurs jours, il a été entre la vie et la mort.",
             "Je ne savais pas s'il allait s'en sortir. Je suis resté près de lui. Je voulais qu'il sache qu'il n'était plus seul.",

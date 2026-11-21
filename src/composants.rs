@@ -363,6 +363,8 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
         <article class="chapitre" id={format!("chapitre-{}", chapitre.numero)}>
             <p class="chapitre-repere">{ format!("Chapitre {} · {}", chapitre.numero, chapitre.etape) }</p>
             <h2>{ chapitre.titre }</h2>
+            // Un chapitre sans photo (image vide) n'affiche ni cadre ni légende
+            if !chapitre.image.is_empty() {
             <figure class="chapitre-photo">
                 // Le cadre chromé autour de la photo
                 {
@@ -375,13 +377,23 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
                         },
                         None => html! {
                             <>
-                                <div class="cadre-chrome"><img src={chapitre.image} alt={chapitre.legende} width="1600" height="1000" loading="lazy" /></div>
-                                <figcaption>{ chapitre.legende }</figcaption>
+                                if chapitre.legende.is_empty() {
+                                    // Pas de légende : la photo n'est pas encore là. Le cadre reste,
+                                    // avec un fond flou et les mots « Photo à venir » au milieu.
+                                    <div class="cadre-chrome">
+                                        <img src={chapitre.image} alt="Photo à venir" width="1600" height="1000" loading="lazy" />
+                                        <span class="photo-a-venir">{ "Photo à venir" }</span>
+                                    </div>
+                                } else {
+                                    <div class="cadre-chrome"><img src={chapitre.image} alt={chapitre.legende} width="1600" height="1000" loading="lazy" /></div>
+                                    <figcaption>{ chapitre.legende }</figcaption>
+                                }
                             </>
                         },
                     }
                 }
             </figure>
+            }
             { for chapitre.paragraphes.iter().map(|&paragraphe| html! { <p>{ paragraphe }</p> }) }
             { encadre }
         </article>
