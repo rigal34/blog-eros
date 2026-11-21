@@ -146,6 +146,65 @@ p {
   text-decoration: none;
 }
 
+/* Le bandeau d'accueil : « Bienvenue sur », le nom du blog en chrome, puis la date du jour */
+.marque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.marque-accueil,
+.marque-date {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--encre-douce);
+}
+
+/* La date ne se coupe jamais en deux lignes */
+.marque-date {
+  white-space: nowrap;
+}
+
+/* « le blog d'Eros » en lettres chromées : un dégradé de métal dans les lettres,
+   et par-dessus une bande de lumière qui glisse, comme sur les cadres des photos */
+.marque-chrome {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: transparent;
+  background:
+    linear-gradient(105deg,
+      transparent 36%,
+      rgb(255 255 255 / 0.7) 44%,
+      #fff 50%,
+      rgb(255 255 255 / 0.7) 56%,
+      transparent 64%)
+    100% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg,
+      #f4f6f8 0%, #aab1b9 18%, #ffffff 34%, #5d656e 50%, #20252a 56%, #8d959e 70%, #e6eaee 86%, #7b838c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.6px #15191d;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.7)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+  animation: reflet-lettres 5s ease-in-out 1s infinite;
+}
+
+@keyframes reflet-lettres {
+  0% { background-position: 100% 0, 0 0; }
+  35% { background-position: 0% 0, 0 0; }
+  100% { background-position: 0% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marque-chrome {
+    animation: none;
+    background-position: 0% 0, 0 0;
+  }
+}
+
 .entete-nav {
   display: flex;
   gap: 20px;
@@ -915,6 +974,11 @@ p {
 
 @media (max-width: 520px) {
   /* Sur téléphone : le nom et l'interrupteur en haut, les liens en dessous */
+  .marque {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .entete-nav {
     order: 3;
     width: 100%;

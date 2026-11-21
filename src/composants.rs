@@ -38,12 +38,34 @@ pub fn App() -> Html {
     }
 }
 
+const MOIS: [&str; 12] = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+];
+
+// La date du jour, lue sur l'horloge de l'appareil du visiteur, écrite comme
+// « en ce 21 novembre de l'an de grâce 2026 ».
+// Elle est relue à chaque ouverture du blog : elle suit donc les jours, les mois et les années.
+fn date_du_jour() -> String {
+    let maintenant = js_sys::Date::new_0();
+    let jour = maintenant.get_date();
+    // Le premier jour du mois s'écrit « 1er »
+    let jour = if jour == 1 { "1er".to_string() } else { jour.to_string() };
+    let mois = MOIS[maintenant.get_month() as usize % 12];
+    format!("en ce {jour} {mois} de l'an de grâce {}", maintenant.get_full_year())
+}
+
 #[component]
 fn Entete() -> Html {
     html! {
         <header class="entete">
             <div class="entete-int">
-                <a class="marque" href="#haut">{ "Le blog d'Eros" }</a>
+                <a class="marque" href="#haut">
+                    <span class="marque-accueil">{ "Bienvenue sur" }</span>
+                    // Le nom du blog, en lettres chromées, avec le même reflet que les cadres
+                    <span class="marque-chrome">{ "le blog d'Eros" }</span>
+                    <span class="marque-date">{ date_du_jour() }</span>
+                </a>
                 <nav class="entete-nav" aria-label="Navigation principale">
                     <a href="#chapitre-1">{ "L'histoire" }</a>
                     <a href="#comprendre">{ "La catégorie 2" }</a>
