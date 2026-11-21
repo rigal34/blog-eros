@@ -257,6 +257,9 @@ struct PhotoZoomProps {
     image: &'static str,
     grande: &'static str,
     legende: &'static str,
+    // Prévenu chaque fois que le visiteur agrandit la photo
+    #[prop_or_default]
+    au_zoom: Callback<()>,
 }
 
 // Une photo dans son cadre chromé, avec un zoom : un clic agrandit l'endroit cliqué,
@@ -288,11 +291,13 @@ fn PhotoZoom(props: &PhotoZoomProps) -> Html {
         let agrandie = agrandie.clone();
         let point = point.clone();
         let position = position.clone();
+        let au_zoom = props.au_zoom.clone();
         Callback::from(move |evenement: MouseEvent| {
             if !*agrandie {
                 if let Some(nouveau) = position(&evenement) {
                     point.set(nouveau);
                 }
+                au_zoom.emit(());
             }
             agrandie.set(!*agrandie);
         })
@@ -340,6 +345,100 @@ fn PhotoZoom(props: &PhotoZoomProps) -> Html {
     }
 }
 
+// Le nombre d'éclats chromés quand le panneau « Cliquer sur l'écran » explose
+const NOMBRE_ECLATS: u32 = 38;
+// Après l'explosion, le panneau attend ce temps (en millisecondes) avant de pouvoir revenir,
+// pour que l'explosion ait le temps de se finir
+const DUREE_EXPLOSION: f64 = 1300.0;
+
+#[derive(Properties, PartialEq)]
+struct PhotoAvecFlecheProps {
+    image: &'static str,
+    grande: &'static str,
+    legende: &'static str,
+}
+
+// La photo que l'on peut agrandir, avec à sa droite le panneau « Cliquer sur l'écran ».
+// Dès que le visiteur clique sur la photo, le panneau explose en éclats chromés et disparaît.
+// Il revient au prochain défilement de la page.
+#[component]
+fn PhotoAvecFleche(props: &PhotoAvecFlecheProps) -> Html {
+    let eclatee = use_state(|| false);
+    // Le moment de la dernière explosion
+    let moment = use_mut_ref(|| 0.0_f64);
+
+    let au_zoom = {
+        let eclatee = eclatee.clone();
+        let moment = moment.clone();
+        Callback::from(move |_| {
+            if !*eclatee {
+                *moment.borrow_mut() = js_sys::Date::now();
+                eclatee.set(true);
+            }
+        })
+    };
+
+    // Tant que le panneau a disparu, on surveille le défilement de la page pour le faire revenir
+    {
+        let eclatee = eclatee.clone();
+        let moment = moment.clone();
+        use_effect_with(*eclatee, move |&disparue| {
+            let mut surveillance = None;
+            if disparue {
+                if let Some(fenetre) = web_sys::window() {
+                    let ecoute = Closure::<dyn FnMut()>::new(move || {
+                        if js_sys::Date::now() - *moment.borrow() > DUREE_EXPLOSION {
+                            eclatee.set(false);
+                        }
+                    });
+                    let _ = fenetre
+                        .add_event_listener_with_callback("scroll", ecoute.as_ref().unchecked_ref());
+                    surveillance = Some((fenetre, ecoute));
+                }
+            }
+            move || {
+                if let Some((fenetre, ecoute)) = surveillance {
+                    let _ = fenetre.remove_event_listener_with_callback(
+                        "scroll",
+                        ecoute.as_ref().unchecked_ref(),
+                    );
+                }
+            }
+        });
+    }
+
+    // Les éclats : chacun part d'un endroit du panneau, dans sa propre direction.
+    // Les nombres sont calculés à partir du numéro de l'éclat, pour être toujours les mêmes.
+    let eclats = (0..NOMBRE_ECLATS).map(|numero| {
+        let n = numero as f64;
+        let depart_gauche = 6.0 + (n * 37.0) % 88.0;
+        let depart_haut = 12.0 + (n * 53.0) % 76.0;
+        let angle = (n * 360.0 / NOMBRE_ECLATS as f64 + (n * 17.0) % 23.0).to_radians();
+        let distance = 50.0 + (n * 29.0) % 85.0;
+        let taille = 8.0 + (n * 7.0) % 13.0;
+        let tour = 180.0 + (n * 97.0) % 540.0;
+        let retard = (n * 11.0) % 70.0;
+        let style = format!(
+            "--gauche: {depart_gauche:.0}%; --haut: {depart_haut:.0}%; --dx: {:.0}px; --dy: {:.0}px; --taille: {taille:.0}px; --tour: {tour:.0}deg; --retard: {retard:.0}ms;",
+            angle.cos() * distance,
+            angle.sin() * distance,
+        );
+        html! { <i class="fleche-eclat" style={style}></i> }
+    });
+
+    html! {
+        <div class="photo-avec-fleche">
+            <PhotoZoom image={props.image} grande={props.grande} legende={props.legende} au_zoom={au_zoom} />
+            // Le panneau en forme d'os et de flèche, à droite de la photo :
+            // il pointe vers elle et dit qu'elle s'agrandit d'un clic
+            <span class={classes!("fleche-cliquer", (*eclatee).then_some("fleche-eclatee"))}>
+                <img src="images/fleche-cliquer.webp" alt="Cliquer sur l'écran" width="600" height="209" loading="lazy" />
+                { for eclats }
+            </span>
+        </div>
+    }
+}
+
 #[derive(Properties, PartialEq)]
 struct ChapitreProps {
     chapitre: &'static Chapitre,
@@ -378,8 +477,8 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
                     match chapitre.image_grande {
                         Some(grande) => html! {
                             <>
-                                <PhotoZoom image={chapitre.image} grande={grande} legende={chapitre.legende} />
-                                <figcaption>{ chapitre.legende }{ " Clique sur la photo pour voir Eros de près." }</figcaption>
+                                <PhotoAvecFleche image={chapitre.image} grande={grande} legende={chapitre.legende} />
+                                <figcaption>{ chapitre.legende }</figcaption>
                             </>
                         },
                         None => html! {
