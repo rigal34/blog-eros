@@ -13,6 +13,7 @@ Site écrit en Rust avec Yew, compilé en WebAssembly.
 | `src/lib.rs` | Il range le code en deux modules et rend `App` disponible. |
 | `src/composants.rs` | Les morceaux de la page : en-tête, couverture, étapes, chapitres, catégorie 2, pied de page. |
 | `src/histoire.rs` | Tout le texte du blog : la fiche d'accueil et les chapitres. |
+| `src/lecteur.rs` | Le lecteur vidéo et musique du chapitre 1, dans le cadre chromé. |
 | `images/` | Les photos. |
 
 ## Remplacer une photo provisoire
@@ -22,3 +23,9 @@ Chaque photo provisoire affiche son nom de fichier. Remplace le fichier dans `im
 ## Modifier le texte ou ajouter un chapitre
 
 Tout le texte est dans `src/histoire.rs`. Pour ajouter un chapitre, copie un bloc `Chapitre { ... }` à la fin de la liste `CHAPITRES` et change son numéro, son texte et le nom de sa photo.
+
+## Le lecteur du chapitre 1
+
+Le chapitre 1 (« Présentation ») n'a pas de photo : son cadre chromé contient un lecteur vidéo et musique (`lecteur: true` dans `src/histoire.rs`, composant `LecteurMedia` de `src/lecteur.rs`). Le visiteur peut seulement lire, mettre en pause et arrêter (le gros ▶ chromé au milieu de l'écran, et les boutons « Lire », « Pause », « Arrêter »).
+
+Ce que montre le lecteur se choisit dans Ma Valise, page « Blog d'Eros » : une vidéo ou une musique rangée dans la valise, ou un lien (YouTube, Vimeo, Dailymotion, ou un lien vers un fichier). À l'ouverture, le blog demande `lecteur/choix` à son serveur (`{"sorte": "rien" | "fichier" | "lien", ...}`) ; un fichier se lit à `lecteur/fichier`, par morceaux. Sur le serveur, nginx passe ces deux adresses seulement à la valise, en lecture. Quand rien n'est choisi, ou ailleurs que sur le serveur (GitHub Pages), le cadre affiche « Vidéo à venir ». Une vidéo d'un site s'ouvre dans le lecteur de ce site au premier appui sur « Lire » ; « Pause » lui est transmis par message, « Arrêter » la referme.

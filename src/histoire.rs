@@ -15,6 +15,8 @@ pub struct Chapitre {
     // La même photo en grande taille, pour le zoom au clic (None = pas de zoom)
     pub image_grande: Option<&'static str>,
     pub legende: &'static str,
+    // true = à la place de la photo, le cadre contient un lecteur vidéo et musique
+    pub lecteur: bool,
     pub paragraphes: &'static [&'static str],
     pub encadre: Option<Encadre>,
 }
@@ -37,17 +39,15 @@ pub const FICHE: &[(&str, &str)] = &[
 pub const CHAPITRES: &[Chapitre] = &[
     Chapitre {
         numero: 1,
-        etape: "Au refuge",
-        titre: "La rencontre",
+        etape: "Présentation",
+        titre: "Race de chien American Staff",
         image: "images/chapitre-1.jpg",
         taille: (1600, 1000),
         photo_a_venir: false,
         image_grande: None,
-        legende: "Eros au refuge.",
-        paragraphes: &[
-            "La première fois que j'ai vu Eros, il était au fond de son box, au refuge. Il ne venait pas vers la grille comme les autres chiens. Il me regardait sans bouger, comme s'il attendait de savoir ce que j'allais faire.",
-            "Les bénévoles m'ont raconté le peu qu'ils savaient de lui. Ce jour-là, j'ai compris que ce chien avait besoin de quelqu'un qui ne le lâcherait pas.",
-        ],
+        legende: "",
+        lecteur: true,
+        paragraphes: &[],
         encadre: None,
     },
     Chapitre {
@@ -59,6 +59,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         photo_a_venir: false,
         image_grande: Some("images/chapitre-2-plage-grande.webp"),
         legende: "Eros à la plage.",
+        lecteur: false,
         paragraphes: &[
             "Ses anciens propriétaires se servaient de lui pour des combats de chiens. Eros n'avait connu ni la douceur ni le jeu. On l'avait obligé à se battre.",
             "Quand je l'ai récupéré, il était en très mauvais état. Son corps portait les marques de ce qu'il avait subi.",
@@ -77,6 +78,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         photo_a_venir: false,
         image_grande: None,
         legende: "",
+        lecteur: false,
         paragraphes: &[
             "Eros avait une infection aux poumons. Il était faible et il respirait mal. Pendant plusieurs jours, il a été entre la vie et la mort.",
             "Je ne savais pas s'il allait s'en sortir. Je suis resté près de lui. Je voulais qu'il sache qu'il n'était plus seul.",
@@ -92,6 +94,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         photo_a_venir: false,
         image_grande: None,
         legende: "Eros reprend des forces.",
+        lecteur: false,
         paragraphes: &[
             "Eros s'est battu, cette fois pour vivre. Petit à petit, il a repris des forces.",
             "La confiance est venue ensuite, lentement. Un regard, puis un pas vers moi. Ce chien qu'on avait forcé à se battre découvrait qu'une main pouvait aussi le caresser.",
@@ -107,6 +110,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         photo_a_venir: false,
         image_grande: None,
         legende: "Eros aujourd'hui.",
+        lecteur: false,
         paragraphes: &[
             "Aujourd'hui, Eros vit avec moi. Il est assuré, j'ai obtenu son permis de détention, et il a passé son évaluation comportementale : niveau 1, le niveau le plus bas.",
             "Dehors, il porte toujours sa laisse et sa muselière, comme la loi le demande pour les chiens de catégorie 2. Les personnes qui le connaissent le disent : Eros est un chien très gentil, qui joue volontiers avec les autres chiens.",

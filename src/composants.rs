@@ -491,8 +491,14 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
         <article class="chapitre" id={format!("chapitre-{}", chapitre.numero)}>
             <p class="chapitre-repere">{ format!("Chapitre {} · {}", chapitre.numero, chapitre.etape) }</p>
             <h2>{ chapitre.titre }</h2>
+            // Un chapitre avec lecteur : le cadre chromé contient le lecteur vidéo et musique
+            if chapitre.lecteur {
+            <figure class="chapitre-photo">
+                <crate::lecteur::LecteurMedia />
+            </figure>
+            }
             // Un chapitre sans photo (image vide) n'affiche ni cadre ni légende
-            if !chapitre.image.is_empty() {
+            else if !chapitre.image.is_empty() {
             <figure class="chapitre-photo">
                 // Le cadre chromé autour de la photo
                 {

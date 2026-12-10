@@ -1301,3 +1301,163 @@ label,
     margin: 10px 0 0 auto;
   }
 }
+
+/* Le lecteur vidéo et musique du chapitre 1 : un écran dans le même cadre chromé que les photos,
+   et en dessous les trois boutons du visiteur : Lire, Pause, Arrêter.
+   Ce qu'il montre est choisi par Bruno dans sa valise. */
+.media-ecran {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 38%, #2b3437 0%, #151b1d 62%, #0b0f10 100%);
+  /* les mêmes joncs que autour des photos : un trait sombre, un jonc brillant, une rainure sombre */
+  box-shadow:
+    0 0 0 1px #15191d,
+    0 0 0 2.5px rgb(255 255 255 / 0.9),
+    0 0 0 3.5px rgb(21 25 29 / 0.6);
+}
+
+.media-ecran video,
+.media-ecran iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+  object-fit: contain;
+}
+
+/* Une musique : pas d'image, l'écran garde son fond et affiche le titre du morceau */
+.media-ecran video.media-son-seul {
+  background: transparent;
+}
+
+/* Le gros bouton ▶, en chrome comme le cadre */
+.media-jouer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 13%, 92px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg,
+      #f4f6f8 0%, #8d959e 12%, #ffffff 24%, #4a5159 40%, #dfe4e9 55%,
+      #ffffff 66%, #6d757e 82%, #eef1f4 100%);
+  box-shadow:
+    0 0 0 1px #15191d,
+    inset 0 1px 1px 1px rgb(255 255 255 / 0.9),
+    inset 0 -2px 3px 1px rgb(0 0 0 / 0.45),
+    0 8px 22px rgb(0 0 0 / 0.55);
+  transition: transform 0.15s ease;
+}
+
+.media-jouer:hover {
+  transform: scale(1.06);
+}
+
+.media-jouer:focus-visible {
+  outline: 3px solid var(--ambre-vif);
+  outline-offset: 4px;
+}
+
+.media-jouer svg {
+  width: 46%;
+  margin-left: 8%;
+  fill: #1b2023;
+}
+
+/* « Vidéo à venir », comme « Photo à venir » sur les photos qui manquent */
+.media-a-venir {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-size: clamp(1.3rem, 3.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+/* Le titre d'une musique en cours, en haut de l'écran */
+.media-consigne {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16%;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-size: clamp(1rem, 2.8vw, 1.35rem);
+  font-weight: 600;
+  color: #e9eef0;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+.media-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.media-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid var(--encre);
+  border-radius: 999px;
+  background: var(--encre);
+  color: var(--fond);
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.media-bouton-second {
+  background: transparent;
+  color: var(--encre);
+}
+
+.media-bouton:hover:not(:disabled) {
+  background: var(--sauge);
+  border-color: var(--sauge);
+  color: var(--fond);
+}
+
+.media-bouton:focus-visible {
+  outline: 2px solid var(--ambre-vif);
+  outline-offset: 2px;
+}
+
+.media-bouton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Sur un téléphone : les trois boutons se partagent la largeur */
+@media (max-width: 560px) {
+  .media-bouton {
+    flex: 1 1 0;
+    padding: 11px 10px;
+  }
+}
