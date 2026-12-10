@@ -231,6 +231,48 @@ pub fn LecteurMedia() -> Html {
         })
     };
 
+    // Un clic sur l'écran : la vidéo passe en plein écran, avec les commandes du navigateur (lecture, pause, volume…)
+    // pour s'en servir là-bas ; en sortant du plein écran (Échap ou le bouton du navigateur), elles disparaissent.
+    let plein_ecran = {
+        let video = video.clone();
+        Callback::from(move |_: MouseEvent| {
+            let Some(element) = video.cast::<web_sys::HtmlVideoElement>() else { return };
+            element.set_controls(true);
+            let _ = element.set_attribute("controlslist", "nodownload");
+            if element.request_fullscreen().is_err() {
+                // L'iPhone n'a que son propre plein écran pour les vidéos
+                if let Ok(f) = js_sys::Reflect::get(&element, &JsValue::from_str("webkitEnterFullscreen")) {
+                    if let Some(f) = f.dyn_ref::<js_sys::Function>() {
+                        let _ = f.call0(&element);
+                    }
+                }
+            }
+        })
+    };
+    // En sortant du plein écran, la vidéo reprend sa place dans le cadre, sans les commandes du navigateur
+    {
+        let video = video.clone();
+        use_effect_with((), move |_| {
+            let document = web_sys::window().and_then(|w| w.document());
+            let sortie = Closure::<dyn FnMut()>::new(move || {
+                let dehors = web_sys::window().and_then(|w| w.document()).map(|d| d.fullscreen_element().is_none()).unwrap_or(true);
+                if dehors {
+                    if let Some(element) = video.cast::<web_sys::HtmlVideoElement>() {
+                        element.set_controls(false);
+                    }
+                }
+            });
+            if let Some(d) = &document {
+                let _ = d.add_event_listener_with_callback("fullscreenchange", sortie.as_ref().unchecked_ref());
+            }
+            move || {
+                if let Some(d) = &document {
+                    let _ = d.remove_event_listener_with_callback("fullscreenchange", sortie.as_ref().unchecked_ref());
+                }
+            }
+        });
+    }
+
     let quand_ca_joue = {
         let en_lecture = en_lecture.clone();
         Callback::from(move |_: Event| en_lecture.set(true))
@@ -269,6 +311,8 @@ pub fn LecteurMedia() -> Html {
                 onended={quand_ca_s_arrete}
                 onloadedmetadata={quand_c_est_charge}
                 onerror={quand_ca_echoue}
+                onclick={plein_ecran}
+                title="Plein écran"
             />
         },
         Media::Site { adresse, site } if *site_lance => html! {

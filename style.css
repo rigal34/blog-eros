@@ -1122,6 +1122,7 @@ button,
 summary,
 label,
 [role="button"],
+.media-ecran video,
 .interrupteur {
   cursor: url("images/patte-curseur-lien.png") 16 6, pointer;
   cursor: image-set(url("images/patte-curseur-lien.png") 1x, url("images/patte-curseur-lien-2x.png") 2x) 16 6, pointer;
