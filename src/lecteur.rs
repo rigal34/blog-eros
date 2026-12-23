@@ -328,22 +328,6 @@ pub fn LecteurMedia() -> Html {
         _ => html! {},
     };
 
-    // Le gros bouton ▶ au milieu de l'écran : avant la lecture, et en pause
-    let montrer_gros_bouton = match &*media {
-        Media::Direct { .. } => !*en_lecture && !*illisible,
-        Media::Site { .. } => !*site_lance,
-        _ => false,
-    };
-    let gros_bouton = if montrer_gros_bouton {
-        html! {
-            <button type="button" class="media-jouer" onclick={lire.clone()} aria-label="Lire">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-            </button>
-        }
-    } else {
-        html! {}
-    };
-
     let mots_sur_l_ecran = match &*media {
         Media::Rien => html! { <p class="media-a-venir">{ "Vidéo à venir" }</p> },
         Media::Direct { .. } if *illisible => html! { <p class="media-a-venir">{ "Lecture impossible pour le moment" }</p> },
@@ -361,7 +345,6 @@ pub fn LecteurMedia() -> Html {
                 <div class="media-ecran">
                     { ecran }
                     { mots_sur_l_ecran }
-                    { gros_bouton }
                 </div>
             </div>
             <div class="media-commandes">

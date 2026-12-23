@@ -1329,50 +1329,21 @@ label,
   height: 100%;
   border: 0;
   background: #000;
+}
+
+/* La vidéo remplit tout le cadre, avant et pendant la lecture : agrandie, le haut et le bas (ou les côtés) dépassent */
+.media-ecran video {
+  object-fit: cover;
+}
+
+/* En plein écran, la vidéo se voit en entier */
+.media-ecran video:fullscreen {
   object-fit: contain;
 }
 
 /* Une musique : pas d'image, l'écran garde son fond et affiche le titre du morceau */
 .media-ecran video.media-son-seul {
   background: transparent;
-}
-
-/* Le gros bouton ▶, en chrome comme le cadre */
-.media-jouer {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(62px, 13%, 92px);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background:
-    linear-gradient(135deg,
-      #f4f6f8 0%, #8d959e 12%, #ffffff 24%, #4a5159 40%, #dfe4e9 55%,
-      #ffffff 66%, #6d757e 82%, #eef1f4 100%);
-  box-shadow:
-    0 0 0 1px #15191d,
-    inset 0 1px 1px 1px rgb(255 255 255 / 0.9),
-    inset 0 -2px 3px 1px rgb(0 0 0 / 0.45),
-    0 8px 22px rgb(0 0 0 / 0.55);
-  transition: transform 0.15s ease;
-}
-
-.media-jouer:hover {
-  transform: scale(1.06);
-}
-
-.media-jouer:focus-visible {
-  outline: 3px solid var(--ambre-vif);
-  outline-offset: 4px;
-}
-
-.media-jouer svg {
-  width: 46%;
-  margin-left: 8%;
-  fill: #1b2023;
 }
 
 /* « Vidéo à venir », comme « Photo à venir » sur les photos qui manquent */
