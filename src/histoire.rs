@@ -2,7 +2,8 @@
 // Pour modifier un texte, change-le ici. Pour ajouter un chapitre,
 // ajoute un bloc Chapitre { ... } à la fin de la liste CHAPITRES.
 
-// La pancarte d'un carrousel : ce qu'on sait des photos, affiché à côté d'elles
+// La pancarte d'un carrousel : ce qu'on sait des photos. Le lieu s'affiche sur la photo,
+// la date et les nouvelles d'Eros sur la pancarte, à côté.
 #[derive(Clone, Copy, PartialEq)]
 pub struct Pancarte {
     pub date: &'static str,

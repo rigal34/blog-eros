@@ -3,7 +3,8 @@
 // Sous le cadre, les petites photos (les vignettes) montrent toutes les photos : celle qu'on regarde s'illumine,
 // et un clic sur une vignette y va. Sur un téléphone, on peut aussi faire glisser les photos du doigt.
 // Avec une pancarte, le carrousel est posé dans une scène au coucher du soleil : le lieu et le compteur
-// sur la photo, Eros en ombre chinoise dans l'herbe en bas à gauche, et la pancarte (date, heure, lieu) à droite.
+// sur la photo, Eros en ombre chinoise dans l'herbe en bas à gauche, et la pancarte (date, heure, nouvelles d'Eros)
+// à droite de la scène (dedans, en bas à droite, quand l'écran est trop étroit).
 
 use gloo_timers::callback::Timeout;
 use yew::prelude::*;
@@ -183,14 +184,14 @@ pub fn Carrousel(props: &CarrouselProps) -> Html {
             if let Some(p) = pancarte {
                 // Le bas de la scène : Eros en ombre chinoise dans l'herbe, et la pancarte à droite
                 <div class="scene-bas">
-                    <img class="scene-ombre" src="images/eros-ombre-chinoise.svg?v=2" alt="" aria-hidden="true" draggable="false" />
-                    <dl class="scene-pancarte">
-                        <div>{ dessin("date") }<dt>{ "Date :" }</dt><dd>{ p.date }</dd></div>
-                        <div>{ dessin("heure") }<dt>{ "Heure :" }</dt><dd>{ heure }</dd></div>
-                        <div>{ dessin("lieu") }<dt>{ "Lieu :" }</dt><dd>{ p.lieu }</dd></div>
-                        <div>{ dessin("patte") }<dt>{ "Eros :" }</dt><dd>{ p.eros }</dd></div>
-                    </dl>
+                    <img class="scene-ombre" src="images/eros-ombre-chinoise.svg?v=3" alt="" aria-hidden="true" draggable="false" />
                 </div>
+                // La pancarte : à droite de la scène sur un grand écran, en bas à droite dedans sinon
+                <dl class="scene-pancarte">
+                    <div>{ dessin("date") }<dt>{ "Date :" }</dt><dd>{ p.date }</dd></div>
+                    <div>{ dessin("heure") }<dt>{ "Heure :" }</dt><dd>{ heure }</dd></div>
+                    <div>{ dessin("patte") }<dt>{ "Eros :" }</dt><dd>{ p.eros }</dd></div>
+                </dl>
             }
         </div>
     }
