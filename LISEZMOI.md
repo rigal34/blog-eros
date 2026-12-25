@@ -38,6 +38,8 @@ Le chapitre 4 (« Eros en balade à Mauguio ») n'a pas une seule photo : ses ph
 
 La scène autour du carrousel : le carrousel est posé sur un fond sombre au coucher du soleil. Sur la photo, une étiquette dit le lieu (en haut à gauche) et un compteur dit quelle photo est montrée, par exemple « 2 / 4 » (en haut à droite). En bas à gauche, Eros en ombre chinoise dans l'herbe, devant la lueur orange ; à droite du carrousel, la pancarte : date, heure de la photo montrée (elle suit le défilement) et nouvelles d'Eros (le lieu n'y est pas répété, il est déjà sur la photo). Sur un écran trop étroit, la pancarte se met dans la scène, en bas à droite ; sur un téléphone, sous l'ombre chinoise. La date, le lieu et la ligne « Eros » se changent dans `pancarte` (chapitre 4 de `src/histoire.rs`) ; l'heure de chaque photo est le troisième élément de sa ligne dans `carrousel`.
 
+Autour du titre du chapitre 4, deux empreintes de patte dessinées à la main (`pattes_au_titre` dans `src/histoire.rs`) : une petite juste devant le « E » d'Eros, et une grande, pâle, en haut à droite au-dessus de la pancarte. La grande n'apparaît que sur un écran assez large pour que la pancarte soit à droite du carrousel.
+
 ## L'interrupteur
 
 Le site s'ouvre éteint : fond noir, texte blanc (`data-theme="dark"` posé sur la page dans `index.html`, pour qu'elle soit noire dès la première seconde). Un clic sur l'interrupteur chromé, en haut à droite, rallume le site en clair ; un autre clic l'éteint de nouveau (`src/interrupteur.rs`).

@@ -466,6 +466,19 @@ struct ChapitreProps {
     chapitre: &'static Chapitre,
 }
 
+// Une empreinte de patte de chien (quatre doigts et le coussinet), dessinée à la main
+fn empreinte_de_patte(classe: &'static str) -> Html {
+    html! {
+        <svg class={classe} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path d="M50 50C62 50 77 63 77 76C77 86 69 91 60 89C55 88 53 85.5 50 85.5C47 85.5 45 88 40 89C31 91 23 86 23 76C23 63 38 50 50 50Z" />
+            <ellipse cx="21" cy="45" rx="9" ry="12" transform="rotate(-24 21 45)" />
+            <ellipse cx="38" cy="25" rx="9.5" ry="13" transform="rotate(-8 38 25)" />
+            <ellipse cx="62" cy="25" rx="9.5" ry="13" transform="rotate(8 62 25)" />
+            <ellipse cx="79" cy="45" rx="9" ry="12" transform="rotate(24 79 45)" />
+        </svg>
+    }
+}
+
 #[component]
 fn ChapitreVue(props: &ChapitreProps) -> Html {
     let chapitre = props.chapitre;
@@ -490,7 +503,16 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
     html! {
         <article class="chapitre" id={format!("chapitre-{}", chapitre.numero)}>
             <p class="chapitre-repere">{ format!("Chapitre {} · {}", chapitre.numero, chapitre.etape) }</p>
-            <h2>{ chapitre.titre }</h2>
+            if chapitre.pattes_au_titre {
+                // Le titre entre deux empreintes : la petite devant le titre, la grande en haut à droite
+                <h2 class="titre-aux-pattes">
+                    { empreinte_de_patte("patte-titre") }
+                    { chapitre.titre }
+                    { empreinte_de_patte("patte-grande") }
+                </h2>
+            } else {
+                <h2>{ chapitre.titre }</h2>
+            }
             // Un chapitre avec lecteur : le cadre chromé contient le lecteur vidéo et musique
             if chapitre.lecteur {
             <figure class="chapitre-photo">

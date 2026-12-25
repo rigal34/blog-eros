@@ -31,6 +31,8 @@ pub struct Chapitre {
     pub carrousel: &'static [(&'static str, &'static str, &'static str)],
     // La pancarte posée à côté du carrousel (date, lieu, nouvelles d'Eros). None = pas de pancarte.
     pub pancarte: Option<Pancarte>,
+    // true = deux empreintes de patte autour du titre : une petite à gauche, une grande en haut à droite
+    pub pattes_au_titre: bool,
     pub paragraphes: &'static [&'static str],
     pub encadre: Option<Encadre>,
 }
@@ -63,6 +65,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         lecteur: true,
         carrousel: &[],
         pancarte: None,
+        pattes_au_titre: false,
         paragraphes: &[],
         encadre: None,
     },
@@ -78,6 +81,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         lecteur: false,
         carrousel: &[],
         pancarte: None,
+        pattes_au_titre: false,
         paragraphes: &[
             "Ses anciens propriétaires se servaient de lui pour des combats de chiens. Eros n'avait connu ni la douceur ni le jeu. On l'avait obligé à se battre.",
             "Quand je l'ai récupéré, il était en très mauvais état. Son corps portait les marques de ce qu'il avait subi.",
@@ -99,6 +103,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         lecteur: false,
         carrousel: &[],
         pancarte: None,
+        pattes_au_titre: false,
         paragraphes: &[
             "Eros avait une infection aux poumons. Il était faible et il respirait mal. Pendant plusieurs jours, il a été entre la vie et la mort.",
             "Je ne savais pas s'il allait s'en sortir. Je suis resté près de lui. Je voulais qu'il sache qu'il n'était plus seul.",
@@ -126,6 +131,7 @@ pub const CHAPITRES: &[Chapitre] = &[
             lieu: "Mauguio (34)",
             eros: "convalescence et forme retrouvée",
         }),
+        pattes_au_titre: true,
         paragraphes: &[
             "Eros s'est battu, cette fois pour vivre. Petit à petit, il a repris des forces.",
             "La confiance est venue ensuite, lentement. Un regard, puis un pas vers moi. Ce chien qu'on avait forcé à se battre découvrait qu'une main pouvait aussi le caresser.",
@@ -144,6 +150,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         lecteur: false,
         carrousel: &[],
         pancarte: None,
+        pattes_au_titre: false,
         paragraphes: &[
             "Aujourd'hui, Eros vit avec moi. Il est assuré, j'ai obtenu son permis de détention, et il a passé son évaluation comportementale : niveau 1, le niveau le plus bas.",
             "Dehors, il porte toujours sa laisse et sa muselière, comme la loi le demande pour les chiens de catégorie 2. Les personnes qui le connaissent le disent : Eros est un chien très gentil, qui joue volontiers avec les autres chiens.",

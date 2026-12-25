@@ -1736,3 +1736,51 @@ label,
     right: 8px;
   }
 }
+
+/* Les deux empreintes de patte autour du titre du chapitre 4 */
+.titre-aux-pattes {
+  position: relative;
+}
+
+/* La petite, juste devant le « E » du titre */
+.patte-titre {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+  fill: currentColor;
+  opacity: 0.72;
+}
+
+/* Sur un écran large, la petite se met devant le titre, dans la marge, pour que le titre garde toute sa ligne */
+@media (min-width: 901px) {
+  .patte-titre {
+    position: absolute;
+    left: -1.08em;
+    top: 0.17em;
+    width: 0.78em;
+    height: 0.78em;
+    margin: 0;
+  }
+}
+
+/* La grande, en haut à droite, au-dessus de la pancarte : seulement quand la pancarte est à droite du carrousel */
+.patte-grande {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 230px);
+  width: 110px;
+  height: 110px;
+  transform: translateY(-50%);
+  fill: currentColor;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@media (min-width: 1360px) {
+  .patte-grande {
+    display: block;
+  }
+}
