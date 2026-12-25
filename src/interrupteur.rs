@@ -7,12 +7,14 @@ use yew::prelude::*;
 // Un peu plus long que le changement de couleurs dans style.css (0,6 s)
 const DUREE_CHANGEMENT: u32 = 700;
 
-// Au départ, le site suit le réglage clair ou sombre de l'ordinateur du visiteur.
+// Au départ, le site est éteint (fond noir, texte blanc) : index.html pose data-theme="dark"
+// sur la page dès son ouverture. Un clic sur l'interrupteur le rallume.
 fn sombre_au_depart() -> bool {
     web_sys::window()
-        .and_then(|f| f.match_media("(prefers-color-scheme: dark)").ok().flatten())
-        .map(|m| m.matches())
-        .unwrap_or(false)
+        .and_then(|f| f.document())
+        .and_then(|d| d.document_element())
+        .map(|html| html.get_attribute("data-theme").as_deref() != Some("light"))
+        .unwrap_or(true)
 }
 
 // Change les couleurs de tout le site, en douceur
