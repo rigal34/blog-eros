@@ -183,7 +183,7 @@ pub fn Carrousel(props: &CarrouselProps) -> Html {
             if let Some(p) = pancarte {
                 // Le bas de la scène : Eros en ombre chinoise dans l'herbe, et la pancarte à droite
                 <div class="scene-bas">
-                    <img class="scene-ombre" src="images/eros-ombre-chinoise.svg" alt="" aria-hidden="true" draggable="false" />
+                    <img class="scene-ombre" src="images/eros-ombre-chinoise.svg?v=2" alt="" aria-hidden="true" draggable="false" />
                     <dl class="scene-pancarte">
                         <div>{ dessin("date") }<dt>{ "Date :" }</dt><dd>{ p.date }</dd></div>
                         <div>{ dessin("heure") }<dt>{ "Heure :" }</dt><dd>{ heure }</dd></div>
