@@ -2,6 +2,14 @@
 // Pour modifier un texte, change-le ici. Pour ajouter un chapitre,
 // ajoute un bloc Chapitre { ... } à la fin de la liste CHAPITRES.
 
+// La pancarte d'un carrousel : ce qu'on sait des photos, affiché à côté d'elles
+#[derive(Clone, Copy, PartialEq)]
+pub struct Pancarte {
+    pub date: &'static str,
+    pub lieu: &'static str,
+    pub eros: &'static str,
+}
+
 #[derive(PartialEq)]
 pub struct Chapitre {
     pub numero: u8,
@@ -17,9 +25,11 @@ pub struct Chapitre {
     pub legende: &'static str,
     // true = à la place de la photo, le cadre contient un lecteur vidéo et musique
     pub lecteur: bool,
-    // Des photos qui défilent en carrousel dans le cadre, à la place de la photo : (fichier, texte lu à sa place).
-    // Vide = pas de carrousel.
-    pub carrousel: &'static [(&'static str, &'static str)],
+    // Des photos qui défilent en carrousel dans le cadre, à la place de la photo :
+    // (fichier, texte lu à sa place, heure de la photo). Vide = pas de carrousel.
+    pub carrousel: &'static [(&'static str, &'static str, &'static str)],
+    // La pancarte posée à côté du carrousel (date, lieu, nouvelles d'Eros). None = pas de pancarte.
+    pub pancarte: Option<Pancarte>,
     pub paragraphes: &'static [&'static str],
     pub encadre: Option<Encadre>,
 }
@@ -51,6 +61,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         legende: "",
         lecteur: true,
         carrousel: &[],
+        pancarte: None,
         paragraphes: &[],
         encadre: None,
     },
@@ -65,6 +76,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         legende: "Eros à la plage.",
         lecteur: false,
         carrousel: &[],
+        pancarte: None,
         paragraphes: &[
             "Ses anciens propriétaires se servaient de lui pour des combats de chiens. Eros n'avait connu ni la douceur ni le jeu. On l'avait obligé à se battre.",
             "Quand je l'ai récupéré, il était en très mauvais état. Son corps portait les marques de ce qu'il avait subi.",
@@ -85,6 +97,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         legende: "",
         lecteur: false,
         carrousel: &[],
+        pancarte: None,
         paragraphes: &[
             "Eros avait une infection aux poumons. Il était faible et il respirait mal. Pendant plusieurs jours, il a été entre la vie et la mort.",
             "Je ne savais pas s'il allait s'en sortir. Je suis resté près de lui. Je voulais qu'il sache qu'il n'était plus seul.",
@@ -102,11 +115,16 @@ pub const CHAPITRES: &[Chapitre] = &[
         legende: "Eros reprend des forces.",
         lecteur: false,
         carrousel: &[
-            ("images/balade-mauguio-1.webp", "Eros debout sur un bloc de béton, pendant la balade à Mauguio."),
-            ("images/balade-mauguio-2.webp", "Eros couché sur le bloc de béton, la langue pendante."),
-            ("images/balade-mauguio-3.webp", "Eros couché sur le bloc de béton, au soleil."),
-            ("images/balade-mauguio-4.webp", "Eros couché au bord du bloc, les pattes de devant dans le vide."),
+            ("images/balade-mauguio-1.webp", "Eros debout sur un bloc de béton, pendant la balade à Mauguio.", "15 h 56"),
+            ("images/balade-mauguio-2.webp", "Eros couché sur le bloc de béton, la langue pendante.", "15 h 59"),
+            ("images/balade-mauguio-3.webp", "Eros couché sur le bloc de béton, au soleil.", "15 h 59"),
+            ("images/balade-mauguio-4.webp", "Eros couché au bord du bloc, les pattes de devant dans le vide.", "15 h 59"),
         ],
+        pancarte: Some(Pancarte {
+            date: "25 décembre 2026",
+            lieu: "Mauguio (34)",
+            eros: "convalescence et forme retrouvée",
+        }),
         paragraphes: &[
             "Eros s'est battu, cette fois pour vivre. Petit à petit, il a repris des forces.",
             "La confiance est venue ensuite, lentement. Un regard, puis un pas vers moi. Ce chien qu'on avait forcé à se battre découvrait qu'une main pouvait aussi le caresser.",
@@ -124,6 +142,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         legende: "Eros aujourd'hui.",
         lecteur: false,
         carrousel: &[],
+        pancarte: None,
         paragraphes: &[
             "Aujourd'hui, Eros vit avec moi. Il est assuré, j'ai obtenu son permis de détention, et il a passé son évaluation comportementale : niveau 1, le niveau le plus bas.",
             "Dehors, il porte toujours sa laisse et sa muselière, comme la loi le demande pour les chiens de catégorie 2. Les personnes qui le connaissent le disent : Eros est un chien très gentil, qui joue volontiers avec les autres chiens.",

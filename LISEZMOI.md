@@ -14,7 +14,8 @@ Site écrit en Rust avec Yew, compilé en WebAssembly.
 | `src/composants.rs` | Les morceaux de la page : en-tête, couverture, étapes, chapitres, catégorie 2, pied de page. |
 | `src/histoire.rs` | Tout le texte du blog : la fiche d'accueil et les chapitres. |
 | `src/lecteur.rs` | Le lecteur vidéo et musique du chapitre 1, dans le cadre chromé. |
-| `src/carrousel.rs` | Le carrousel du chapitre 4 : les photos défilent dans le cadre chromé. |
+| `src/carrousel.rs` | Le carrousel du chapitre 4 : les photos défilent dans le cadre chromé, dans sa scène au coucher du soleil. |
+| `images/eros-ombre-chinoise.svg` | Eros en ombre chinoise dans l'herbe (silhouette tirée d'une photo de la balade). |
 | `images/` | Les photos. |
 
 ## Remplacer une photo provisoire
@@ -34,3 +35,5 @@ Ce que montre le lecteur se choisit dans Ma Valise, page « Blog d'Eros » : une
 ## Le carrousel du chapitre 4
 
 Le chapitre 4 (« Eros en balade à Mauguio ») n'a pas une seule photo : ses photos défilent en carrousel dans le cadre chromé (liste `carrousel` du chapitre dans `src/histoire.rs`, composant `Carrousel` de `src/carrousel.rs`). Elles passent seules toutes les 5 secondes ; « Précédente » et « Suivante » les font passer à la main. Sous le cadre, les vignettes (les photos en tout petit) montrent toutes les photos : celle qu'on regarde s'illumine, et un clic sur une vignette y va. Sur un téléphone, on peut aussi les faire glisser du doigt. Les photos ont toutes la même taille (1600 × 1460, comme le cadre). Pour en ajouter une, mets-la dans `images/` à cette taille et ajoute une ligne à la liste `carrousel`.
+
+La scène autour du carrousel : le carrousel est posé sur un fond sombre au coucher du soleil. Sur la photo, une étiquette dit le lieu (en haut à gauche) et un compteur dit quelle photo est montrée, par exemple « 2 / 4 » (en haut à droite). En bas à gauche, Eros en ombre chinoise dans l'herbe, devant la lueur orange ; à droite, la pancarte : date, heure de la photo montrée (elle suit le défilement), lieu et nouvelles d'Eros. La date, le lieu et la ligne « Eros » se changent dans `pancarte` (chapitre 4 de `src/histoire.rs`) ; l'heure de chaque photo est le troisième élément de sa ligne dans `carrousel`.

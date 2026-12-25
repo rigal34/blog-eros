@@ -500,7 +500,7 @@ fn ChapitreVue(props: &ChapitreProps) -> Html {
             // Un chapitre avec carrousel : les photos défilent dans le cadre chromé
             else if !chapitre.carrousel.is_empty() {
             <figure class="chapitre-photo">
-                <crate::carrousel::Carrousel photos={chapitre.carrousel} taille={chapitre.taille} />
+                <crate::carrousel::Carrousel photos={chapitre.carrousel} taille={chapitre.taille} pancarte={chapitre.pancarte} />
                 if !chapitre.legende.is_empty() {
                     <figcaption>{ chapitre.legende }</figcaption>
                 }

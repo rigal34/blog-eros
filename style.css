@@ -1545,3 +1545,187 @@ label,
     flex: 1 1 0;
   }
 }
+
+/* La scène du carrousel (chapitre 4) : le carrousel posé au coucher du soleil.
+   En haut, le ciel sombre ; en bas, la lueur orange derrière Eros en ombre chinoise, dans l'herbe. */
+.carrousel-scene {
+  position: relative;
+  margin-inline: -22px;
+  padding: 22px 22px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0d1215 0%, #121a1e 55%, #2a211b 100%);
+  color: #f3eee4;
+}
+
+/* Sur la photo : les étiquettes sombres (le lieu à gauche, le compteur à droite) */
+.carrousel-fenetre {
+  position: relative;
+}
+
+.carrousel-etiquette {
+  position: absolute;
+  top: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(10 13 16 / 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--police-titre);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.carrousel-lieu {
+  left: 12px;
+}
+
+.carrousel-compteur {
+  right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Les petits dessins orange (repère, calendrier, horloge, patte) */
+.scene-dessin {
+  flex: none;
+  fill: #f2a23a;
+}
+
+/* Les boutons et les vignettes, éclairés pour le fond sombre */
+.carrousel-scene .media-bouton-second {
+  color: #f3eee4;
+  border-color: rgb(243 238 228 / 0.55);
+}
+
+.carrousel-scene .media-bouton:hover:not(:disabled) {
+  background: rgb(243 238 228 / 0.14);
+  border-color: #f3eee4;
+  color: #fff;
+}
+
+.carrousel-scene .carrousel-vignette {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.carrousel-scene .carrousel-vignette-choisie {
+  box-shadow:
+    0 0 0 2px var(--ambre-vif),
+    0 0 16px 4px rgb(242 162 58 / 0.6);
+}
+
+/* Le bas de la scène : l'ombre chinoise à gauche, la pancarte à droite */
+.scene-bas {
+  position: relative;
+  height: 200px;
+  margin: 10px -22px 0;
+  /* la lueur du soleil couchant, derrière Eros, au ras de l'herbe */
+  background: radial-gradient(ellipse 70% 100% at 22% 100%, rgb(250 160 62) 0%, rgb(226 114 40 / 0.85) 30%, rgb(140 62 26 / 0.4) 64%, transparent 100%);
+}
+
+.scene-ombre {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chapitre-photo .scene-ombre {
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scene-pancarte {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: min(290px, 52%);
+  margin: 0;
+  padding: 14px 16px;
+  display: grid;
+  gap: 9px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(12 15 18 / 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: #f3eee4;
+}
+
+.scene-pancarte > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.scene-pancarte .scene-dessin {
+  margin-top: 1px;
+}
+
+.scene-pancarte dt {
+  flex: none;
+  font-weight: 600;
+}
+
+.scene-pancarte dd {
+  margin: 0;
+}
+
+/* Sur un téléphone : la scène va jusqu'aux bords, l'ombre chinoise plus petite, la pancarte en dessous */
+@media (max-width: 600px) {
+  .carrousel-scene {
+    margin-inline: -16px;
+    padding: 16px 16px 0;
+    border-radius: 12px;
+  }
+
+  .scene-bas {
+    height: auto;
+    margin: 8px -16px 0;
+    padding: 158px 16px 16px;
+    background:
+      radial-gradient(ellipse 80% 120px at 28% 150px, rgb(246 152 58 / 0.95) 0%, rgb(216 106 36 / 0.6) 38%, rgb(122 54 22 / 0.25) 70%, transparent 100%),
+      linear-gradient(180deg, transparent 150px, #1a1411 150px);
+  }
+
+  .scene-ombre {
+    height: 150px;
+    inset: 0 0 auto 0;
+  }
+
+  .scene-pancarte {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+  }
+
+  .carrousel-etiquette {
+    top: 8px;
+    padding: 5px 10px;
+    font-size: 0.82rem;
+  }
+
+  .carrousel-lieu {
+    left: 8px;
+  }
+
+  .carrousel-compteur {
+    right: 8px;
+  }
+}
