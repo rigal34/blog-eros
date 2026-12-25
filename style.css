@@ -1471,55 +1471,76 @@ label,
   margin-top: 16px;
 }
 
-.carrousel-points {
+.carrousel-vignettes {
   display: flex;
-  gap: 2px;
+  gap: 8px;
 }
 
-/* Chaque point est un bouton assez grand pour le doigt ; le rond visible est dessiné au milieu */
-.carrousel-point {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
+/* Une vignette : la photo en tout petit, éteinte tant qu'elle n'est pas celle qu'on regarde */
+.carrousel-vignette {
+  width: 64px;
+  aspect-ratio: 1600 / 1460;
   padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bande);
+  opacity: 0.45;
+  filter: saturate(0.5);
+  box-shadow: 0 0 0 1px var(--trait);
+  transition: opacity 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
-.carrousel-point::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--encre);
-  border-radius: 50%;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+.chapitre-photo .carrousel-vignette img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.carrousel-point-choisi::before {
-  background: var(--encre);
-  transform: scale(1.15);
+/* La vignette de la photo qu'on regarde s'illumine : pleine couleur, cerclée d'ambre, avec un halo */
+.carrousel-vignette-choisie {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px var(--ambre-vif),
+    0 0 14px 3px rgb(217 147 47 / 0.55);
 }
 
-.carrousel-point:hover:not(.carrousel-point-choisi)::before {
-  background: var(--sauge);
-  border-color: var(--sauge);
+.carrousel-vignette:hover:not(.carrousel-vignette-choisie) {
+  opacity: 0.8;
+  filter: saturate(0.85);
 }
 
-.carrousel-point:focus-visible {
+.carrousel-vignette:focus-visible {
   outline: 2px solid var(--ambre-vif);
-  outline-offset: 1px;
-  border-radius: 50%;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carrousel-bande {
+  .carrousel-bande,
+  .carrousel-vignette {
     transition: none;
   }
 }
 
-/* Sur un téléphone : les deux boutons se partagent la largeur, les points au milieu */
-@media (max-width: 560px) {
+/* Sur un téléphone : les vignettes passent sur leur propre ligne, les deux boutons se partagent la ligne du dessous */
+@media (max-width: 600px) {
+  .carrousel-commandes {
+    flex-wrap: wrap;
+  }
+
+  .carrousel-vignettes {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
   .carrousel-commandes .media-bouton {
     flex: 1 1 0;
   }

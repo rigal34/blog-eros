@@ -1,6 +1,7 @@
 // Le carrousel : des photos qui défilent l'une après l'autre dans le cadre chromé d'un chapitre.
-// Elles passent seules toutes les quelques secondes. « Précédente » et « Suivante » les font passer à la main,
-// les points sous la photo disent laquelle on regarde. Sur un téléphone, on peut aussi les faire glisser du doigt.
+// Elles passent seules toutes les quelques secondes. « Précédente » et « Suivante » les font passer à la main.
+// Sous le cadre, les petites photos (les vignettes) montrent toutes les photos : celle qu'on regarde s'illumine,
+// et un clic sur une vignette y va. Sur un téléphone, on peut aussi faire glisser les photos du doigt.
 
 use gloo_timers::callback::Timeout;
 use yew::prelude::*;
@@ -125,18 +126,21 @@ pub fn Carrousel(props: &CarrouselProps) -> Html {
             if nombre > 1 {
                 <div class="carrousel-commandes">
                     <button type="button" class="media-bouton media-bouton-second" onclick={precedente}>{ "Précédente" }</button>
-                    <div class="carrousel-points">
-                        { for (0..nombre).map(|i| {
+                    // Les vignettes : une petite photo par photo du carrousel, celle qu'on regarde est illuminée
+                    <div class="carrousel-vignettes">
+                        { for photos.iter().enumerate().map(|(i, &(image, _))| {
                             let aller_a = aller_a.clone();
                             let choisie = i == *rang;
                             html! {
                                 <button
                                     type="button"
-                                    class={classes!("carrousel-point", choisie.then_some("carrousel-point-choisi"))}
+                                    class={classes!("carrousel-vignette", choisie.then_some("carrousel-vignette-choisie"))}
                                     aria-label={format!("Photo {} sur {}", i + 1, nombre)}
                                     aria-current={choisie.then_some("true")}
                                     onclick={Callback::from(move |_: MouseEvent| aller_a(i))}
-                                ></button>
+                                >
+                                    <img src={image} alt="" width={largeur.to_string()} height={hauteur.to_string()} loading="lazy" draggable="false" />
+                                </button>
                             }
                         }) }
                     </div>
