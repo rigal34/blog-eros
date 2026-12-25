@@ -17,6 +17,9 @@ pub struct Chapitre {
     pub legende: &'static str,
     // true = à la place de la photo, le cadre contient un lecteur vidéo et musique
     pub lecteur: bool,
+    // Des photos qui défilent en carrousel dans le cadre, à la place de la photo : (fichier, texte lu à sa place).
+    // Vide = pas de carrousel.
+    pub carrousel: &'static [(&'static str, &'static str)],
     pub paragraphes: &'static [&'static str],
     pub encadre: Option<Encadre>,
 }
@@ -47,6 +50,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         image_grande: None,
         legende: "",
         lecteur: true,
+        carrousel: &[],
         paragraphes: &[],
         encadre: None,
     },
@@ -60,6 +64,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         image_grande: Some("images/chapitre-2-plage-grande.webp"),
         legende: "Eros à la plage.",
         lecteur: false,
+        carrousel: &[],
         paragraphes: &[
             "Ses anciens propriétaires se servaient de lui pour des combats de chiens. Eros n'avait connu ni la douceur ni le jeu. On l'avait obligé à se battre.",
             "Quand je l'ai récupéré, il était en très mauvais état. Son corps portait les marques de ce qu'il avait subi.",
@@ -79,6 +84,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         image_grande: None,
         legende: "",
         lecteur: false,
+        carrousel: &[],
         paragraphes: &[
             "Eros avait une infection aux poumons. Il était faible et il respirait mal. Pendant plusieurs jours, il a été entre la vie et la mort.",
             "Je ne savais pas s'il allait s'en sortir. Je suis resté près de lui. Je voulais qu'il sache qu'il n'était plus seul.",
@@ -88,13 +94,19 @@ pub const CHAPITRES: &[Chapitre] = &[
     Chapitre {
         numero: 4,
         etape: "La guérison",
-        titre: "Le retour à la vie",
-        image: "images/chapitre-4.jpg",
-        taille: (1600, 1000),
+        titre: "Eros en balade à Mauguio",
+        image: "images/balade-mauguio-1.webp",
+        taille: (1600, 1460),
         photo_a_venir: false,
         image_grande: None,
         legende: "Eros reprend des forces.",
         lecteur: false,
+        carrousel: &[
+            ("images/balade-mauguio-1.webp", "Eros debout sur un bloc de béton, pendant la balade à Mauguio."),
+            ("images/balade-mauguio-2.webp", "Eros couché sur le bloc de béton, la langue pendante."),
+            ("images/balade-mauguio-3.webp", "Eros couché sur le bloc de béton, au soleil."),
+            ("images/balade-mauguio-4.webp", "Eros couché au bord du bloc, les pattes de devant dans le vide."),
+        ],
         paragraphes: &[
             "Eros s'est battu, cette fois pour vivre. Petit à petit, il a repris des forces.",
             "La confiance est venue ensuite, lentement. Un regard, puis un pas vers moi. Ce chien qu'on avait forcé à se battre découvrait qu'une main pouvait aussi le caresser.",
@@ -111,6 +123,7 @@ pub const CHAPITRES: &[Chapitre] = &[
         image_grande: None,
         legende: "Eros aujourd'hui.",
         lecteur: false,
+        carrousel: &[],
         paragraphes: &[
             "Aujourd'hui, Eros vit avec moi. Il est assuré, j'ai obtenu son permis de détention, et il a passé son évaluation comportementale : niveau 1, le niveau le plus bas.",
             "Dehors, il porte toujours sa laisse et sa muselière, comme la loi le demande pour les chiens de catégorie 2. Les personnes qui le connaissent le disent : Eros est un chien très gentil, qui joue volontiers avec les autres chiens.",

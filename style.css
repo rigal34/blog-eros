@@ -1433,3 +1433,94 @@ label,
     padding: 11px 10px;
   }
 }
+
+/* Le carrousel du chapitre 4 : les photos glissent l'une après l'autre dans le cadre chromé. */
+.carrousel-fenetre {
+  overflow: hidden;
+  border-radius: 4px;
+  /* le même jonc que autour des photos : un trait sombre, un jonc brillant, une rainure sombre */
+  box-shadow:
+    0 0 0 1px #15191d,
+    0 0 0 2.5px rgb(255 255 255 / 0.9),
+    0 0 0 3.5px rgb(21 25 29 / 0.6);
+  touch-action: pan-y;
+}
+
+.carrousel-bande {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.chapitre-photo .carrousel-bande img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  user-select: none;
+}
+
+.carrousel-commandes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.carrousel-points {
+  display: flex;
+  gap: 2px;
+}
+
+/* Chaque point est un bouton assez grand pour le doigt ; le rond visible est dessiné au milieu */
+.carrousel-point {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.carrousel-point::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--encre);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carrousel-point-choisi::before {
+  background: var(--encre);
+  transform: scale(1.15);
+}
+
+.carrousel-point:hover:not(.carrousel-point-choisi)::before {
+  background: var(--sauge);
+  border-color: var(--sauge);
+}
+
+.carrousel-point:focus-visible {
+  outline: 2px solid var(--ambre-vif);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-bande {
+    transition: none;
+  }
+}
+
+/* Sur un téléphone : les deux boutons se partagent la largeur, les points au milieu */
+@media (max-width: 560px) {
+  .carrousel-commandes .media-bouton {
+    flex: 1 1 0;
+  }
+}

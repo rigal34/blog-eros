@@ -9,4 +9,4 @@ gloo-timers = "0.3"
 js-sys = "0.3"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
-web-sys = { version = "0.3", features = ["Window", "MediaQueryList", "Document", "Element", "DomTokenList", "EventTarget", "DomRect", "MouseEvent", "HtmlMediaElement", "HtmlVideoElement", "HtmlIFrameElement", "Response", "Url", "UrlSearchParams"] }
+web-sys = { version = "0.3", features = ["Window", "MediaQueryList", "Document", "Element", "DomTokenList", "EventTarget", "DomRect", "MouseEvent", "TouchEvent", "TouchList", "Touch", "HtmlMediaElement", "HtmlVideoElement", "HtmlIFrameElement", "Response", "Url", "UrlSearchParams"] }

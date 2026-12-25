@@ -1,3 +1,4 @@
+mod carrousel;
 mod composants;
 mod empreintes;
 mod histoire;
